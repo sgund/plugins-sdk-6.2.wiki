@@ -1,6 +1,6 @@
 # Basic steps to merge origin updates
 
-> origin master
+> origin master<br>
 > A--B--C-----H--I--J--M--N
 >        \   /    \
 > yours   \ /      \
