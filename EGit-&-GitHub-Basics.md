@@ -29,3 +29,6 @@ Pull and Fetch affect all directories within git's scope, including directories 
 
 http://www.arlocarreon.com/blog/git/untrack-files-in-git-repos-without-deleting-them/
 
+## Merging 
+
+When merging a fork into master manually, git does not know which of 'changes' are intended or just outdated versions. You'll need to check consitency yourself.
