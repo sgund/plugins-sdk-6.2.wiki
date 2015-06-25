@@ -2,8 +2,8 @@
 
 > origin master<br>
 > A--B--C-----H--I--J--M--N</br>
->        \   /    \</br>
-> yours   \ /      \</br>
+>        \\   \/    \\</br>
+> yours   \\ \/      \\</br>
 > D--E--F--G--------K--L</br>
 
 - checkout origin - master (i.e. fetch from origin)
