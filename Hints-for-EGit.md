@@ -1,0 +1,3 @@
+## Checkout conflict with files....
+
+Sometimes Git "pull" completely fails with an eclipse error because of minor changes. The popup message will be something like: Checkout conflict with files: filename.ext. In this case neither matching via eclipse "compare" nor "replace" will repair the issue. Instead use egit staging view, right click file and choose "replace with HEAD REVISION" this overwrites local changes, but solves "pull" issue.
