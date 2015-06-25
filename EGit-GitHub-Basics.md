@@ -1,13 +1,9 @@
-# Basic steps to merge origin updates 
+# Basic steps to merge origin updates
 
-> orignin master
-
+> origin master
 > A--B--C-----H--I--J--M--N
-
 >        \   /    \
-
 > yours   \ /      \
-
 > D--E--F--G--------K--L
 
 - checkout origin - master (i.e. fetch from origin)
