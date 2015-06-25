@@ -1,10 +1,10 @@
 # Basic steps to merge origin updates
 
 > origin master   
-> A--B--C-----H--I--J--M--N   
-> `       \   /   \  `
-> `yours   \ /     \   `
-> D--E--F--G--------K--L   
+> A--B--C-----H--I--J--M--N     
+> `       \   /   \  `   
+> `yours   \ /     \   `   
+> D--E--F--G--------K--L     
 
 - checkout origin - master (i.e. fetch from origin)
 - Egit pull
