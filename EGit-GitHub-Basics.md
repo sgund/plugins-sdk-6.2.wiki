@@ -13,8 +13,8 @@
 - Egit Staging View: add to index, commit & push to yourfork
 - send pull request via GitHub
 
-# Keep in mind EGit stores changes in files not files themself
+## Keep in mind EGit stores changes in files not files themself
 
-A file change that is pushed and later undone and pushed again is not the same as leaving the file unchanged from the beginning.
+A file change that is pushed and later undone and pushed again is not the same as leaving the file unchanged from the beginning. Sometimes doing a 'rebase' locally is the easier way to solve this kind of "invisible" conflicts without overwriting your changes.
 
 
