@@ -19,7 +19,7 @@ A file change that is pushed and later undone and pushed again is not the same a
 
 ## Undo... 
 
-In case of accidently commited content, GitHub Tool allows revert (hard reset - resets workspace) and rollback (soft reset - keeps changes in workspace) of commits quickly. 
+In case of accidently commited content, GitHub Tool allows revert (hard reset - resets workspace) and rollback (soft reset - keeps changes in workspace) of commits quickly. Like 'rebase' this might mess up history, if another developer has pulls in the meantime.
 
 ## Ignoring...
 
