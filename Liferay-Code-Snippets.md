@@ -1,4 +1,5 @@
 ##Hide failure message
+Liferay outputs failure as soon as error message is not empty, even if there is no failure...
 
 `<script>$(".portlet-msg-error:contains('Your request failed to complete.')").hide();</script>`
 
