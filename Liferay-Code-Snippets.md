@@ -2,7 +2,7 @@
 
 `<script>$(".portlet-msg-error:contains('Your request failed to complete.')").hide();</script>`
 
-##Toggle AUI with jQuery 
+##Toggle AUI Field within Liferay Panel with jQuery 
 `<script type="text/javascript">`
 	`function toggleDevices() {`
 	    	`if($("#<portlet:namespace/>deviceSpecific").val() != "false") {`
