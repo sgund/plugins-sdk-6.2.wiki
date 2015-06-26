@@ -4,6 +4,9 @@ Liferay outputs failure as soon as error message is not empty, even if there is 
 `<script>$(".portlet-msg-error:contains('Your request failed to complete.')").hide();</script>`
 
 ##Toggle AUI Field within Liferay Panel with jQuery 
+
+The generated html of checkbox ist named 'mynameCheckbox', but the value of the checkbox ist stored in an seperate tag named 'myname'.
+
 `<script type="text/javascript">`
 	`function toggleDevices() {`
 	    	`if($("#<portlet:namespace/>deviceSpecific").val() != "false") {`
