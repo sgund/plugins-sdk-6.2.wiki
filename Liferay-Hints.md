@@ -6,7 +6,14 @@ Liferay suggests using counterLocalService to autoincrement id of entities indep
 
 		long institutionId = counterLocalService.increment(Institution.class.getName());
 		Institution institution = institutionPersistence.create(institutionId);
+                ...
                 institutionPersistence.update(institution);
 
 Does neither work with MySQL auto-increment nor id-type: increment in Service Builder!
 
+If liferay perfomance optimization is not required, this works with increment:
+
+                Institution institution = institutionPersistence.create(0);
+                ...
+	        institutionPersistence.update(institution);
+		long institutionId = institution.getPrimaryKey();
