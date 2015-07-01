@@ -17,3 +17,5 @@ If liferay perfomance optimization is not required, this works with increment:
                 ...
 	        institutionPersistence.update(institution);
 		long institutionId = institution.getPrimaryKey();
+
+Finally set ExpandoBridge after update().
