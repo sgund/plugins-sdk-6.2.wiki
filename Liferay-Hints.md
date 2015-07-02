@@ -19,3 +19,7 @@ If liferay perfomance optimization is not required, this works with increment:
 		long institutionId = institution.getPrimaryKey();
 
 Finally set ExpandoBridge after update().
+
+##Local and Remote Services in Liferay - Naming
+
+Unlike the names imply, 'Local' and 'Remote' are not primary refer to the location of service implementaion but rather to the privacy range of those meant to invoke the methods. Local is meant for  trusted callers like local liferay itself. Remote refers to advanced security checkig intended for strangers like guests, users and and remote scripts.
