@@ -1,5 +1,7 @@
 ## PermissionChecker 
 
+http://www.liferay.com/de/web/mohit.soni/blog/-/blogs/deep-dive-in-roles-and-permissions
+
 `<c:choose>`  
 	`<c:when test="<%= permissionChecker.hasPermission(groupId, name, primKey, actionId) %>">`  
 		`Yes`  
@@ -24,9 +26,11 @@ In Backend: long groupId = serviceContext.getScopeGroupId();
 For given <portlet-resource> with portlet-name like defined in portlet.xml, refers to configuration settings shown on top of portlet, e.g. "lg-admin-institution-management"
 BUT, 'name' is "lgadmininstitutionmanagement_WAR_lecture2goportlet"
 
-For individual portlet instances:  
+This changes settings for individual portlet instance:  
 String name = portletDisplay.getRootPortletId();  
-String primKey = portletDisplay.getResourcePK();  
+String primKey = portletDisplay.getResourcePK(); 
+
+Configurtaion in Backend sets Permissions on company level and overides individual settings. 
 
 ### On Model level:
 For given Model <model-resource>
