@@ -9,7 +9,8 @@ PermissionChecker
 	`</c:otherwise>`
 `</c:choose>`
 
-groupId: Defines Scope... Actually not needed for l2g because we only have one scope and one company (can be retireveved 
+groupId: Defines Site Scope... Actually a constant for l2g because we only have one scope and one company 
 
 name: 
 portlet-name like defined in portlet.xml refers to configuration settings shown on top of portlet
+
