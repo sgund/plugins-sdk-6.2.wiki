@@ -11,7 +11,7 @@
 
 ### groupId: 
 
-Defines Site Scope... Actually a constant for l2g because we only have one scope and one company 
+Defines Site Scope... Actually a constant for l2g because we only have one scope and one company   
 long groupId = scopeGroupId;
 long groupId = themeDisplay.getLayout().getGroupId();
 
