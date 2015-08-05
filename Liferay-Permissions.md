@@ -1,13 +1,13 @@
 ## PermissionChecker 
 
-`<c:choose>`
-	`<c:when test="<%= permissionChecker.hasPermission(groupId, name, primKey, actionId) %>">`
-		`Yes`
-	`</c:when>`
-	`<c:otherwise>`
-		`No`
-	`</c:otherwise>`
-`</c:choose>`
+`<c:choose>`  
+	`<c:when test="<%= permissionChecker.hasPermission(groupId, name, primKey, actionId) %>">`  
+		`Yes`  
+	`</c:when>`  
+	`<c:otherwise>`  
+		`No`  
+	`</c:otherwise>`  
+`</c:choose>`  
 
 ### groupId: 
 
