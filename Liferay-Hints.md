@@ -40,3 +40,5 @@ Sometimes .ivy/org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar gets corrupte
 2)    Copy the file: org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar to the directory of SDK: \liferay-plugins-sdk-6.2\.ivy  
 3)    Delete the JAR ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar (because it was corrupted)  
 4)    Rename the JAR copied (org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar) to ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar  
+
+https://www.liferay.com/de/community/forums/-/message_boards/message/52628538
