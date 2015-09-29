@@ -31,3 +31,12 @@ Liferay does not recreate tables that where dropped automatically even if build-
 ##Naming of Service Builder Collumns
 
 Entity Collumns with reserved Java names like 'class' or 'default' will cause service builder to crash
+
+##Service Builder suddenly stops building from newest service.xml
+
+Sometimes .ivy/org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar gets corrupted but automatic download from web source fails
+
+1)   Download the file from the URL: http://cdn.repository.liferay.com/nexus/content/repositories/liferay-snapshots-ce/com/liferay/org.apache.ivy/2.4.0.LIFERAY-PATCHED-1-SNAPSHOT/org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar  
+2)    Copy the file: org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar to the directory of SDK: \liferay-plugins-sdk-6.2\.ivy  
+3)    Delete the JAR ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar (because it was corrupted)  
+4)    Rename the JAR copied (org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar) to ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar  
