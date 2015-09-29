@@ -28,6 +28,8 @@ Unlike the names imply, 'Local' and 'Remote' are not primary refer to the locati
 
 Liferay does not recreate tables that where dropped automatically even if build-db is called explicitely, no matter how often liferay is restarted, built or cleaned! One has to manually remove entries from ServiceComponent Table
 
+As soon as Liferay is running though, it's possible to trigger table building through cleaning db_cache and running check db tables in server administration backend
+
 ##Naming of Service Builder Collumns
 
 Entity Collumns with reserved Java names like 'class' or 'default' will cause service builder to crash
