@@ -32,7 +32,9 @@ As soon as Liferay is running though, it's possible to trigger table building th
 
 ##Naming of Service Builder Collumns
 
-Entity Collumns with reserved Java names like 'class' or 'default' will cause service builder to crash
+Entity Columns with reserved Java names like 'class' or 'default' will cause service builder to crash
+
+List of bad names: https://github.com/agmip/liferay-portal-impl/blob/master/src/com/liferay/portal/tools/servicebuilder/dependencies/bad_column_names.txt
 
 ##Service Builder suddenly stops building from newest service.xml
 
