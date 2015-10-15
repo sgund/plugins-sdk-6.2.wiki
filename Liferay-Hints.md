@@ -36,6 +36,9 @@ Entity Columns with reserved Java names like 'class' or 'default' will cause ser
 
 List of bad names: https://github.com/agmip/liferay-portal-impl/blob/master/src/com/liferay/portal/tools/servicebuilder/dependencies/bad_column_names.txt
 
+Be aware, that bad naming results in non intuitive Error Messages!
+https://www.liferay.com/de/community/forums/-/message_boards/message/11765414
+
 ##Service Builder suddenly stops building from newest service.xml
 
 Sometimes .ivy/org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar gets corrupted but automatic download from web source fails
