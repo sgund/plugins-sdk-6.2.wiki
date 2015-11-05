@@ -49,3 +49,7 @@ Sometimes .ivy/org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar gets corrupte
 4)    Rename the JAR copied (org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar) to ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar  
 
 https://www.liferay.com/de/community/forums/-/message_boards/message/52628538
+
+##WLAN
+
+Liferay depends on files beeing accessible via internet, e.g. ivy (see above). When connection to eduroam is lost and replaced with restricted connection, liferay does not obviously complain about unreachable contents, bevore overwriting local versions
