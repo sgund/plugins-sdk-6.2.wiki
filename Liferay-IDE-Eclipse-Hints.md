@@ -8,3 +8,5 @@ Setting must be applied for each build files
 
 ## General Autorefresh Setting
 You can enable it in Preferences > General > Workspace and select Refresh on access
+
+http://stackoverflow.com/questions/7073348/auto-refresh-eclipse-project-upon-folder-update
