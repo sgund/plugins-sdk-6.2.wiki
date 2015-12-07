@@ -53,3 +53,7 @@ https://www.liferay.com/de/community/forums/-/message_boards/message/52628538
 ##WLAN
 
 Liferay depends on files beeing accessible via internet, e.g. ivy (see above). When connection to eduroam is lost and replaced with restricted connection, liferay does not obviously complain about unreachable contents, bevore overwriting local versions
+
+##Tomcat can't find beans
+
+When using multiple plugins that depend on each other they must be deployed before starting tomcat after doing 'clean'.
