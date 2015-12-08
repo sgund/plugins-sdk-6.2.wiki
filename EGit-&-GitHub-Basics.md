@@ -45,6 +45,6 @@ When merging a fork into master manually, git does not know which of 'changes' a
 8. Fast Forward, means that merge has succeeded, otherwise solve conflicts via staging view or git's compare tool and add changed files to index. Eclipse compare editor will give you a better overview, but you might miss removing all of git's conflict annotations manually and automtic matching of code fragments (HINT: you can make eclipse show git's annotations in settings (default will show head without tags instead of workspace version))
 9. Now build and deploy each plugin, consequently start tomcat to test everything's fine, make neccessary ajustments, add to index and commit
 10. Do push to "Upstream" (better refrain from using commit & push from staging view as it often fails silently)
-11. Now check that there is no newer verion on origin in the meantime
+11. Now check that there is no newer version on origin in the meantime, otherwise go back to step 3
 12. Compare should now show taht merge can be done automtically, do a pull request. 
     (Base Fork = target to merge your stuff into, Head Fork: the stuff you want to add to origin)
