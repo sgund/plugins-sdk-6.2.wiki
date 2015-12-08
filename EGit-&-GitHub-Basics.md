@@ -32,3 +32,19 @@ http://www.arlocarreon.com/blog/git/untrack-files-in-git-repos-without-deleting-
 ## Merging 
 
 When merging a fork into master manually, git does not know which of 'changes' are intended or just outdated versions. You'll need to check consitency yourself.
+
+## Workflow that is most error resitant
+
+1. Do changes in local 'master' branch, ensure "Umpstream" push & fetch always point to your personal fork
+2. Keep local copy of original master branch with different name, do only configure fetch from origin, not push
+3. When Origin is Updated, do fetch from remote 'origin'
+4. Stash or commit changes in your 'master' and switch to your copy of origin
+5. When switch works, do 'pull' (otherwise rename/delete your current copy and checkout a fesh local copy of original master, ensure setting it to 'no push')
+6. If pull succeeds, switch back to your master copy
+7. Chose "Merge..." with your local origin master copy and let egit prepare a merge commit
+8. Fast Forward, means that merge has succeeded, otherwise solve conflicts via staging view or git's compare tool and add changed files to index. Eclipse compare editor will give you a better overview, but you might miss removing all of git's conflict annotations manually and automtic matching of code fragments (HINT: you can make eclipse show git's annotations in settings (default will show head without tags instead of workspace version))
+9. Now build and deploy each plugin, consequently start tomcat to test everything's fine, make neccessary ajustments, add to index and commit
+10. Do push to "Upstream" (better refrain from using commit & push from staging view as it often fails silently)
+11. Now check that there is no newer verion on origin in the meantime
+12. Compare should now show taht merge can be done automtically, do a pull request. 
+    (Base Fork = target to merge your stuff into, Head Fork: the stuff you want to add to origin)
