@@ -6,7 +6,7 @@ Sometimes Git "pull" completely fails with an eclipse error because of minor cha
 
 Deleting remote brnaches is extremly easy via GitHub website and reverting Commits/Pushes is easier  via GitHub desktop tool than with egit.
 
-## Accidently push to origin
+## Accidentally pushed to origin
 
 This should only happen when manually pushing to upstream when origin branch is checked out. This is why you should keep yor local copy with a different name. The it's easy to remove from origin via website.
 In egit menue it is not possible to switch push target once and it will be switching fetch setting at the same time. Its more save to duplicate/copy branches locally with new fetch & push settings.
