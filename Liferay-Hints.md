@@ -57,3 +57,9 @@ Liferay depends on files beeing accessible via internet, e.g. ivy (see above). W
 ##Tomcat can't find beans
 
 When using multiple plugins that depend on each other they must be deployed before starting tomcat after doing 'clean'.
+
+## Liferay does not start after database import/export, even with previously working db_dump
+
+Error: The database contains changes from a previous upgrade attempt that failed. Please restore the old database and file system and retry the upgrade. A patch may be required if the upgrade failed due to a bug or an unforeseen data permutation that resulted from a corrupt database.
+
+This is an issue with release table, containing a corrupted portal entry.
