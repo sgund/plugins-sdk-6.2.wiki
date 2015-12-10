@@ -20,7 +20,9 @@ WARNING: Rebase should only be considered an option if nobody else is working on
 
 ## Essential differences to SVN
 
-The version storage mentioned above! When comparing an with an old commit, git is only going back its change history until it reaches the requested point in commit history. Any missing or corrupt commit messages, will prevent or corrupt recovery. There a no orignial backup files in git, except for the first addition!
+The version storage mentioned above! When comparing an with an old commit, git is only going back its change history until it reaches the requested point in commit history. Any missing or corrupt commit messages, will prevent or corrupt recovery. There a no orignial backup files in git, except for the first addition! That is also the reason why direct compare and merge or change reversion through eclipse compare view, is handled like passing a whole fresh set of changes.
+
+Second improtant differnce is that git has 3 layers of operation: workspace, head commit and remote, whereas SVN has only two. In SVN workspace and head commit are always the same, and remote is the target server. 
 
 ## Undo... 
 
