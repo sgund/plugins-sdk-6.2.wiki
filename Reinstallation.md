@@ -9,7 +9,7 @@ To make service builder generate fresh LG tables without cached sql settings, pr
 
 The following steps will enforce Service Builder to generate entities and tables anew without removing general settings like pages, theme configuartions and menu. 
 
-- Drop all tables LG
+- Drop all LG_ tables
 - Delete contents /plugins-sdk-6.2/portlets/lecture2go-portlet/docroot/WEB-INF/sql
 - Delete contents of /liferay-portal-6.2-ce-ga4/tomcat-7.0.42/webapps/lecture2go-portlet/WEB-INF/sql
 - Remove all entries from ServiceComponent table that start with LG
