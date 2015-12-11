@@ -3,8 +3,16 @@ Cleaning up an existing Lecture2Go installation, without removing general theme 
 
 Always keep at least one stable copy of liferay workspace and recent database dumps!
 
-### The Database (Remove added and migrated L2G data, artifacts of old builds and index settings)
+## The Database
 
-In order to make Liferay Service Builder generate fresh and empty LG_ tables, it is not sufficient to just drop the old ones. However a complete liferay database reset would also remove manual configuration settings. 
+To make service builder generate fresh LG tables without cached sql settings, previously added values and migrated data, its necessary to not only delete the db contents, but also make liferay recalculate all of the the entities specified with service builder. 
 
-The following steps will remove 
+The following steps will enforce Service Builder to generate entities and tables anew without removing general settings like pages, theme configuartions and menu. 
+
+- Drop all tables LG
+- Delete contents /plugins-sdk-6.2/portlets/lecture2go-portlet/docroot/WEB-INF/sql
+- Delete contents of /liferay-portal-6.2-ce-ga4/tomcat-7.0.42/webapps/lecture2go-portlet/WEB-INF/sql
+- Remove all entries from ServiceComponent table that start with LG
+- Remove all non-default users and corresponding entries in Address, Users_Orgs, Users_Groups, Users_Roles, Users_Teams, Users_UserGroups, Contact_,Group_
+- Remove relevant entries in ResourceAction table
+- Reset L2G Counter values inside Counter table to 1
