@@ -1,5 +1,5 @@
-#Reinstalling
-Cleaning up an existing Lecture2Go installation (without removing general theme and portlet configuration)
+## Reinstalling Lecture2Go 
+Cleaning up an existing Lecture2Go installation, without removing general theme and portlet configuration
 
 Always keep at least one stable copy of liferay workspace and recent database dumps!
 
