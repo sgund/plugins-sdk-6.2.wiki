@@ -22,7 +22,9 @@ WARNING: Rebase should only be considered an option if nobody else is working on
 
 The version storage mentioned above! When comparing an with an old commit, git is only going back its change history until it reaches the requested point in commit history. Any missing or corrupt commit messages, will prevent or corrupt recovery. There a no orignial backup files in git, except for the first addition! That is also the reason why direct compare and merge or change reversion through eclipse compare view, is handled like passing a whole fresh set of changes.
 
-Second improtant differnce is that git has 3 layers of operation: workspace, head commit and remote, whereas SVN has only two. In SVN workspace and head commit are always the same, and remote is the target server. 
+Second important differnce is that git has 3 layers of operation: workspace, head commit and remote, whereas SVN has only two. In SVN workspace and head commit are always the same, and remote is the target server. 
+
+Git is meant to work with a larger group of contributers after all. Instead of a direct local development - public repository connection, having multiple forks is more prefareble. The master than serves as stable base revision, taht all contributers are able to fork, but editing the master itself is restricted. 
 
 ## Undo... 
 
