@@ -13,6 +13,6 @@ The following steps will enforce Service Builder to generate entities and tables
 - Delete contents /plugins-sdk-6.2/portlets/lecture2go-portlet/docroot/WEB-INF/sql
 - Delete contents of /liferay-portal-6.2-ce-ga4/tomcat-7.0.42/webapps/lecture2go-portlet/WEB-INF/sql
 - Remove all entries from ServiceComponent table that start with LG
-- Remove all non-default users and corresponding entries in Address, Users_Orgs, Users_Groups, Users_Roles, Users_Teams, Users_UserGroups, Contact_,Group_
+- Remove all non-default users and corresponding entries in Address, Users_Orgs, Users_Groups, Users_Roles, Users_Teams, Users_UserGroups, Contact_, Group_
 - Remove relevant entries in ResourceAction table
 - Reset L2G Counter values inside Counter table to 1
