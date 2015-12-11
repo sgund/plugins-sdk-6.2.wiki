@@ -5,4 +5,4 @@ Always keep at least one stable copy of liferay workspace and recent database du
 
 ### The Database (Remove added and migrated L2G data, artifacts of old builds and index settings)
 
-In order to make Liferay Service Builder generate fresh LG_ tables to start from scratch, it is not sufficient to remove the table contents through truncate. 
+In order to make Liferay Service Builder generate fresh and empty LG_ tables, it is not sufficient to remove the LG_ tables. However a complete liferay database reset would also remove manual configuration settings. The following steps will remove 
