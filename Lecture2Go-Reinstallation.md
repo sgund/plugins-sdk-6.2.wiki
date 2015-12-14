@@ -16,3 +16,7 @@ The following steps will enforce Service Builder to generate entities and tables
 - Remove all non-default users and corresponding entries in Address, Users_Orgs, Users_Groups, Users_Roles, Users_Teams, Users_UserGroups, Contact_, Group_
 - Remove relevant entries in ResourceAction table
 - Reset L2G Counter values inside Counter table to 1
+
+## Migrated Data
+
+To redor or undo the migration process the database should be cleared like seen above. However migration works stepwise, so it's possible to redo single steps as long as you keep in mind that some of the tables are interdependent. It's sufficent to drop/truncate single tables and reset the respective counters(Remark: Truncate has to be tested with index-type: increment). 
