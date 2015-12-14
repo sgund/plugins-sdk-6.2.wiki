@@ -65,3 +65,5 @@ Error: The database contains changes from a previous upgrade attempt that failed
 This is marked as an issue with release table, containing a corrupted portal entry, though it can be triggered by any broken index in your mysql sheme. You have a chance to spot corrupted indexes with mysql work bench sheme inspector or opening sql dumps with vim or other editors that can handle large files. 
 
 ## Portlet "y_WAR_X " has a null portlet bag
+
+Server start fails, allthough doing clean and deploy. This error can be solved by manually deleting lecture2go and migration portlet from the tomcat webapp directory in most cases.
