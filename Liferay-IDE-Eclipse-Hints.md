@@ -18,5 +18,6 @@ When Merging Versions Liferay can't handle going down in build number, Git Merge
 ## An internal error occurred during: "Validating lecture2go-portlet". Requested array size exceeds VM limit.
 
 Every now and then Eclipse fails with validating. Try enhancing memory by configuring eclipse.ini. 
+https://wiki.eclipse.org/Eclipse.ini
 
 On mac your path to java should be something like "/Library/Java/JavaVirtualMachines/jdk1.7.0_75.jdk/Contents/Home/bin"
