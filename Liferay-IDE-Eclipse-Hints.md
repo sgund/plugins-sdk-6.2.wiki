@@ -15,3 +15,6 @@ http://stackoverflow.com/questions/7073348/auto-refresh-eclipse-project-upon-fol
 
 When Merging Versions Liferay can't handle going down in build number, Git Merge can't know about this and will just merge what it thinks is more up to date (conflicts are good in this case so you can manually chose the larger one). If you fed liferay with low build number, you'll have to either rebuild as many times as its counter is behind your number or fix the numbers in all service.properties manually. 
 
+## An internal error occurred during: "Validating lecture2go-portlet". Requested array size exceeds VM limit.
+
+Every now and then Eclipse fails with validating.
