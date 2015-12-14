@@ -70,4 +70,4 @@ Server start fails, allthough doing clean and deploy. This error can be solved b
 
 ## Queueing lecture2go-portlet for deploy because it is missing marketplace-portlet
 
-## 
+Market-Place Portlet is delivered with Liferay by default, together with some other standard portlets, it should be located in your tomcat's webapps directory. Fix it by copying the "broken" portlet(s) from a working backup copy. 
