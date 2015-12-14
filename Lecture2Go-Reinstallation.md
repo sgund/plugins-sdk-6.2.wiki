@@ -29,7 +29,7 @@ Updating works similar when there are little structural changes to liferay. Adju
 
 At least on Mac, hidden files and folders must be handled seperately:
 Do not overwrite your .git directory it keeps all of your current repository settings and local .git history, if there is nothing wrong with it.
-The ivy directory should be automtically rebuild by Service Builder after deletion, though this requires a stable internte connection. Therefore it is best to keep a manually downloaded copy of .ivy for offline access.
+The ivy directory should be automtically rebuild by Service Builder after deletion, though this requires a stable internte connection. Therefore it is best to keep a manually downloaded copy of .ivy for offline access. (See https://github.com/sgund/plugins-sdk-6.2/wiki/Liferay-Hints for details)
  
 
 
