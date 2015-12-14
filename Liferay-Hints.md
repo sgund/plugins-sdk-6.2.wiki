@@ -63,3 +63,5 @@ When using multiple plugins that depend on each other they must be deployed befo
 Error: The database contains changes from a previous upgrade attempt that failed. Please restore the old database and file system and retry the upgrade. A patch may be required if the upgrade failed due to a bug or an unforeseen data permutation that resulted from a corrupt database.
 
 This is marked as an issue with release table, containing a corrupted portal entry, though it can be triggered by any broken index in your mysql sheme. You have a chance to spot corrupted indexes with mysql work bench sheme inspector or opening sql dumps with vim or other editors that can handle large files. 
+
+## Portlet "y_WAR_X " has a null portlet bag
