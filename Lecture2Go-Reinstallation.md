@@ -21,5 +21,12 @@ The following steps will enforce Service Builder to generate entities and tables
 
 To redo or undo the migration process the database should be cleared like seen above. However migration works stepwise, so it's possible to redo single steps as long as you keep in mind that some of the tables are interdependent. It's sufficent to drop/truncate single tables and reset the respective counters (Remark: Truncate has to be tested with index-type: increment). When remigrating the User_ table, cleaning associated tables and removing dublictes is inevitable.
 
+## Liferay 
+
+Its best to keep a working copy, of your whole worskspace directory with all neccessary configuarion files. Before restoring backup, do a copy of your most recent liferay server configuration files, i.e. workspace-for-liferay-6.2.0/liferay-portal-6.2-ce-ga4/tomcat-7.0.42/webapps/ROOT/WEB-INF/classes. You might also keep log files if needed (workspace-for-liferay-6.2.0/liferay-portal-6.2-ce-ga4/logs, workspace-for-liferay-6.2.0/liferay-portal-6.2-ce-ga4/tomcat-7.0.42/logs). 
+To restore the liferay system, copy&replace all of the non-hidden files and folders of plugins-sdk-6.2, except the themes and protlet directory and copy all of the files in liferay-portal-6.2-ce-ga4, finally place your newest backup of /classes/ back to the tomcat directory.
+Updating works similar when there are little structural changes to liferay. Adjust the ga numer accordingly.
+
+
 
 
