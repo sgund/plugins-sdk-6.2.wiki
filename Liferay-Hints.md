@@ -67,3 +67,7 @@ This is marked as an issue with release table, containing a corrupted portal ent
 ## Portlet "y_WAR_X " has a null portlet bag
 
 Server start fails, allthough doing clean and deploy. This error can be solved by manually deleting lecture2go and migration portlet from the tomcat webapp directory in most cases.
+
+## Queueing lecture2go-portlet for deploy because it is missing marketplace-portlet
+
+## 
