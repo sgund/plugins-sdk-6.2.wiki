@@ -11,6 +11,9 @@ http://www.liferay.com/de/web/mohit.soni/blog/-/blogs/deep-dive-in-roles-and-per
 	`</c:otherwise>`  
 `</c:choose>`  
 
+### Notes:
+- Old Actions/Permission Configuration entries are not removed from Database automatically
+
 ### groupId: 
 
 Defines Site Scope... Actually a constant for l2g because we only have one scope and one company   
@@ -35,7 +38,7 @@ Configurtaion in Backend sets Permissions on company level and overides individu
 ### On Model Resource:
 For given Model <model-resource>
 ### On Portlet:
-For given Model <portlet-resource> (those permssions are shown in frontend configuration tool)
+For given Portlet or Prtlet Instance <portlet-resource> (those permssions are shown in frontend configuration tool)
 ### On Layout:
 ??? (defines who can view menu items & co) 
 
