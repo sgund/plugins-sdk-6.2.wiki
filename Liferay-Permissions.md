@@ -32,7 +32,11 @@ String primKey = portletDisplay.getResourcePK();
 
 Configurtaion in Backend sets Permissions on company level and overides individual settings. 
 
-### On Model level:
+### On Model Resource:
 For given Model <model-resource>
+### On Portlet:
+For given Model <portlet-resource> (those permssions are shown in frontend configuration tool)
+### On Layout:
+??? (defines who can view menu items & co) 
 
 
