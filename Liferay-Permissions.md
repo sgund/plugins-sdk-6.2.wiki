@@ -24,6 +24,12 @@ In Backend: long groupId = serviceContext.getScopeGroupId();
 
 Actually even though there is only one company, ScopeGroup Id is indeed not neccesassarily the group associated with this company (global) but rather defaults to "guest" group.
 
+In cases neither ThemeDisplay nor ServiceContects nor Request are available, group can be called by name: 
+
+`Group guestGroup = GroupLocalServiceUtil.getGroup(u.getCompanyId(), GroupConstants.GUEST);`
+`long guestGroupId = guestGroup.getGroupId();`
+
+This only works if site/group can be conidered as constant.
 
 ### name, primKey: 
 
