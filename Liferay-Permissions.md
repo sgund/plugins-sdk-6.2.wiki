@@ -22,6 +22,8 @@ long groupId = themeDisplay.getLayout().getGroupId();
 
 In Backend: long groupId = serviceContext.getScopeGroupId();
 
+Actually even though there is only one company, ScopeGroup Id is indeed not neccesassarily the group associated with this company (global) but rather defaults to "guest" group.
+
 
 ### name, primKey: 
 
