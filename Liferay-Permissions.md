@@ -50,4 +50,4 @@ For given Portlet or Prtlet Instance <portlet-resource> (those permssions are sh
 ### On Layout:
 ??? (defines who can view menu items & co) 
 
-
+A portlet does not know intrinsically where it is placed. Thus a portlet can only manipulate/affect its contenxt when knowing its context or hardcodeing at least parts of the group,user,portlet dynamics.
