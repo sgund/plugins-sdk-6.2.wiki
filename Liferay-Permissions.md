@@ -13,6 +13,7 @@ http://www.liferay.com/de/web/mohit.soni/blog/-/blogs/deep-dive-in-roles-and-per
 
 ### Notes:
 - Old Actions/Permission Configuration entries are not removed from Database automatically
+- To fully rebuild the RessourceAction and ResourcePermissions, liferay hast to be started twice after dropping the corrsponding DB Tables and then clear cookies if liferay fails to match owner permission to stored browser session.
 
 ### groupId: 
 
