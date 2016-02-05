@@ -1,3 +1,12 @@
+##General
+
+Liferay Permission are granted from most general to individual, most power to least power and can't be revoked/denied:
+- To get the most fine grained permission stucture, all entities have to be added through liferay Resource System (this could be don systematically on migration)
+- Without adding individual Instances to the Resource System when added to the database, Group Scope on Entity Level is the most Detail achievable
+- Adjustment of Permissions on site(group) Scope is most comfortable because the can be toggled in frontend
+- When opening Permissions to be managed on group scope, by non-control panel users, you can only disallow granting permission to guest or removing permission to users, but not other way round
+i.e. Removing global permission, disallowing checkbox of non granted permission for Roles
+
 ## PermissionChecker 
 
 http://www.liferay.com/de/web/mohit.soni/blog/-/blogs/deep-dive-in-roles-and-permissions
