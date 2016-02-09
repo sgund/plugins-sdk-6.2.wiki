@@ -60,15 +60,15 @@ For given Model <model-resource>
 ### On individual Resource
 
 Only applicable if individual Resources are added and there are no Group/Company Permissions overriding individual settings
-<%--Permission for setting permissions regarding concrete entity --%>
-Entity Permissions:
-		<liferay-security:permissionsURL
-	    modelResource="<%= Entity.class.getName() %>"
-	    modelResourceDescription="<%= entity.getName() %>"
-	    resourcePrimKey="<%= String.valueOf(entityId) %>"
-	    var="rootentitypermissionsURL" />
+`<%--Permission for setting permissions regarding concrete entity --%>`
+`Entity Permissions:`
+		`<liferay-security:permissionsURL`
+	    `modelResource="<%= Entity.class.getName() %>"`
+	    `modelResourceDescription="<%= entity.getName() %>"`
+	    `resourcePrimKey="<%= String.valueOf(entityId) %>"`
+	    `var="rootentitypermissionsURL" />`
 
-	<liferay-ui:icon image="permissions" url="<%= entitypermissionsURL %>" />
+	`<liferay-ui:icon image="permissions" url="<%= entitypermissionsURL %>" />`
 
 ### On Portlet:
 For given Portlet or Prtlet Instance <portlet-resource> (those permssions are shown in frontend configuration tool)
