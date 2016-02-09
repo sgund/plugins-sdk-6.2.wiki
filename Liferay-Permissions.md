@@ -60,6 +60,7 @@ For given Model <model-resource>
 ### On individual Resource
 
 Only applicable if individual Resources are added and there are no Group/Company Permissions overriding individual settings
+
 `<%--Permission for setting permissions regarding concrete entity --%>`
 `Entity Permissions:`
 		`<liferay-security:permissionsURL`
