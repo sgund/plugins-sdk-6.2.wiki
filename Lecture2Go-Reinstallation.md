@@ -23,7 +23,7 @@ To redo or undo the migration process the database should be cleared like seen a
 
 ## Setup Roles
 
-Roles are not automatically migrated or generated from existing LG_Table Data. Only Coordinator and Producer are reflected directly by corsesponding L2G Entities. The following MySQL collects matching UserIds from LG_ Table Data to set L2Go Coordinator and Producer Roles, other roles must be entered manualy. You'll have to trigger recalcultion of membership from the comtrol panel (Mitgliedschaftsrichtlinien verifizieren, Verify Membership Policies) for the changes to take effect.
+Roles are not automatically migrated or generated from existing LG_Table Data. Only Coordinator and Producer are reflected directly by corsesponding L2G Entities. The following MySQL collects matching UserIds from LG_ Table Data to set L2Go Coordinator and Producer Roles, other roles must be entered manualy. You'll have to restart liferay for changes to take effect.
 
 `REPLACE INTO Users_Roles`
 `(roleId,userId)`
