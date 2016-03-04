@@ -30,6 +30,10 @@ Liferay does not recreate tables that where dropped automatically even if build-
 
 As soon as Liferay is running though, it's possible to trigger table building through cleaning db_cache and running check db tables in server administration backend
 
+##Build Service Fails, with unexpected EOF Error or type errors, although syntax is correct
+
+Probably caused by using "forbidden" names in DB Columns. See next hint ...
+
 ##Naming of Service Builder Collumns
 
 Entity Columns with reserved Java names like 'class' or 'default' will cause service builder to crash
