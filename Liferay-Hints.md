@@ -79,3 +79,7 @@ Market-Place Portlet is delivered with Liferay by default, together with some ot
 ## Tomcat configuration: Java heap size.
 
 Liferay seems to work most stable with a permanent Memory size set to double the value of heap size. Why is unclear, but it seems to circumvent most OutOfMemory by Liferay's default functionalyity. MemoryAnalyzer suspects HookHotDeployListener as being highly memory consuming. In general string and hashmap storage are memory instensive.
+
+## Missing Marketplace Portlet
+
+Usually solves itself on restart, otherwise copy marketplace directory from a fresh liferay into your tomcat dirctory. There is also a separate download of marketplace portlet available on https://www.liferay.com/de/marketplace/download
