@@ -20,6 +20,10 @@ If liferay perfomance optimization is not required, this works with increment:
 
 Finally set ExpandoBridge after update().
 
+##Keys don't match after data migration
+
+Mirgration tries to preserve old id infomation, therefore any auto-increment hast to be switched of during migration
+
 ##Local and Remote Services in Liferay - Naming
 
 Unlike the names imply, 'Local' and 'Remote' are not primary refer to the location of service implementaion but rather to the privacy range of those meant to invoke the methods. Local is meant for  trusted callers like local liferay itself. Remote refers to advanced security checkig intended for strangers like guests, untrusted users and and remote scripts.
@@ -54,6 +58,10 @@ Sometimes .ivy/org.apache.ivy-2.4.0.LIFERAY-PATCHED-1-SNAPSHOT.jar gets corrupte
 
 https://www.liferay.com/de/community/forums/-/message_boards/message/52628538
 
+## Service Builder does not generat aporpriate Count methods in XLocalServiceUtil
+
+ServiceBuilder generates method names from entity names. The service method name for countAll call of persistence layer ist [Entity Name]+ Engl. plural Ending, no matter if the resulting word is a correctly spelled word.
+
 ##WLAN
 
 Liferay depends on files beeing accessible via internet, e.g. ivy (see above). When connection to eduroam is lost and replaced with restricted connection, liferay does not obviously complain about unreachable contents, but still overwriting local versions with broken contents
@@ -82,4 +90,4 @@ Liferay seems to work most stable with a permanent Memory size set to double the
 
 ## Missing Marketplace Portlet
 
-Usually solves itself on restart, otherwise copy marketplace directory from a fresh liferay into your tomcat dirctory. There is also a separate download of marketplace portlet available on https://www.liferay.com/de/marketplace/download
+Usually solves itself on restart, otherwise copy marketplace directory from a fresh liferay into your tomcat dirctory. There is also a separate download of marketplace portlet available on https://www.liferay.com/de/marketplace/download (unzip it into deploy directory)
