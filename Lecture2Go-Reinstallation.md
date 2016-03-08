@@ -16,7 +16,8 @@ The following steps will enforce Service Builder to generate entities and tables
 - Remove all non-default users and corresponding entries in Address, Users_Orgs, Users_Groups, Users_Roles, Users_Teams, Users_UserGroups, Contact_, Group_
 - Remove relevant entries in ResourceAction table
 - Reset L2G Counter values inside Counter table to 1
-> UPDATE lportal620.Counter SET currentId = 1 WHERE name LIKE '%l2g%';
+
+ `UPDATE lportal620.Counter SET currentId = 1 WHERE name LIKE '%l2g%';`
 
 ## Migrated Data
 
