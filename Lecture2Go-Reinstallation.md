@@ -19,6 +19,8 @@ The following steps will enforce Service Builder to generate entities and tables
 
  `UPDATE lportal620.Counter SET currentId = 1 WHERE name LIKE '%l2g%';`
 
+Delete Browser Cookies!
+
 ## Migrated Data
 
 To redo or undo the migration process the database should be cleared like seen above. However migration works stepwise, so it's possible to redo single steps as long as you keep in mind that some of the tables are interdependent. It's sufficent to drop/truncate single tables and reset the respective counters (Remark: Truncate has to be tested with index-type: increment). When remigrating the User_ table, cleaning associated tables and removing dublictes is inevitable.
