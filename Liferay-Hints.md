@@ -91,3 +91,12 @@ Liferay seems to work most stable with a permanent Memory size set to double the
 ## Missing Marketplace Portlet
 
 Usually solves itself on restart, otherwise copy marketplace directory from a fresh liferay into your tomcat dirctory. There is also a separate download of marketplace portlet available on https://www.liferay.com/de/marketplace/download (unzip it into deploy directory)
+
+##Login(Dockbar) Missing 
+
+> SEVERE: Servlet.service() for servlet jsp threw exception
+> org.apache.jasper.JasperException: /html/portlet/dockbar/view.jsp
+
+It sufficies to copy a new version of tomcat-dir/webapps/ROOT/html/portlet/dockbar into liferay and start anew.
+
+Happens when Serverprocess is killed, sometimes on eclipse crashes
