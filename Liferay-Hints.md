@@ -100,3 +100,7 @@ Usually solves itself on restart, otherwise copy marketplace directory from a fr
 It sufficies to copy a new version of tomcat-dir/webapps/ROOT/html/portlet/dockbar into liferay and start anew.
 
 Happens when Serverprocess is killed, sometimes on eclipse crashes
+
+## The stop() method was called on component [org.apache.catalina.deploy.NamingResources....
+
+Delete affected protlet from tomcat, build, deploy, restart.
