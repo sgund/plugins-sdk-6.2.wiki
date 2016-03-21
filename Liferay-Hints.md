@@ -104,3 +104,7 @@ Happens when Serverprocess is killed, sometimes on eclipse crashes
 ## The stop() method was called on component [org.apache.catalina.deploy.NamingResources....
 
 Delete affected protlet from tomcat, build, deploy, restart.
+
+## java.util.zip.ZipException: only DEFLATED entries can have EXT descriptor
+
+Happens to arbitrary [portlet].jar at times. Removing tomcat temp and webapps files, restoring from git and clean does not seem to fix the issue. => Fully copy liferay-portal-... from working backup while keeping a webapps/ROOT/WEB_INF/classes copy to restore afterwards
