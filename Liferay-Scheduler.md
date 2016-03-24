@@ -38,3 +38,7 @@ Now you are done! Your job should be running happily ever after, as long as you 
 For personal use and testing you can grab and install (put the downloaded file in tomcat's deploy directory) Backend Thread Managaing/Monitoring Tool (https://www.liferay.com/de/marketplace/-/mp/application/35025281), which allows basic operations on Liferay Schedulers (Source is also available). Be aware taht the tool will break liferay's sheduling logic to some extent though.
 
 ## Manipulating Liferay configured Jobs
+
+Although Liferay provides an interface for its Scheduling Engine called SchedulerEngineHelperUtil it follows some sort of "all or nothing" approach. Using it the way proposed within Tutorials and Liferay Support forums will most certainly break your initial job configuration.
+
+This is because Liferay Job Handling is closely tied to MessageBus which generally is not meant to support message distribution to single "consumers" all registered to the same listner "destination". Your basic job is uniquely attached to the class instance used on portlet deployment
