@@ -33,4 +33,4 @@ Simply adjust class and cron setting, and place the following into the appropria
 
 Now fill your MessageListners receive(Message m) method with your task logic (you practically do not need the content of Message m at all, except for debugging/monitoring)
 
-For personal use and testing you can grab and install (put the downloaded file in tomcat's deploy directory) Backend Thread Managaing/Monitoring Tool (https://www.liferay.com/de/marketplace/-/mp/application/35025281), which allows basic operations on Liferay Schedulers.
+For personal use and testing you can grab and install (put the downloaded file in tomcat's deploy directory) Backend Thread Managaing/Monitoring Tool (https://www.liferay.com/de/marketplace/-/mp/application/35025281), which allows basic operations on Liferay Schedulers (Source is also available).
