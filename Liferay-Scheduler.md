@@ -39,6 +39,6 @@ For personal use and testing you can grab and install (put the downloaded file i
 
 ## Manipulating Liferay configured Jobs
 
-Although Liferay provides an interface for its Scheduling Engine called SchedulerEngineHelperUtil it follows some sort of "all or nothing" approach. Using it the way proposed within Tutorials and Liferay Support forums will most certainly break your initial job configuration.
+Although Liferay provides an interface for its Scheduling Engine called SchedulerEngineHelperUtil (https://docs.liferay.com/portal/6.2/javadocs-all/com/liferay/portal/kernel/scheduler/SchedulerEngineHelperUtil.html) it follows some sort of "all or nothing" approach. Using it the way proposed within Tutorials and Liferay Support forums will most certainly break your initial job configuration.
 
 This is because Liferay Job Handling is closely tied to MessageBus (https://dev.liferay.com/develop/tutorials/-/knowledge_base/6-2/liferays-message-bus-system) which generally is not meant to support message distribution to single "consumers" all registered to the same Listner "destination". Your "basic" liferay job is uniquely identified by the class instance used on portlet deployment.
