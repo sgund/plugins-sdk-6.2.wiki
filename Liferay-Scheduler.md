@@ -28,8 +28,8 @@ Simply adjust class and cron setting, and place the following into the appropria
  			`</trigger>   `  
    		`</scheduler-entry> `   
 
-<scheduler-event-listener-class> Fully Qualified Name of the Class that will execute the Jobs
-<cron-trigger-value> Cron Setting like in Crontable (mostly compatible with standard cron formatting)
+> <scheduler-event-listener-class> Fully Qualified Name of the Class that will execute the Jobs  
+> <cron-trigger-value> Cron Setting like in Crontable (mostly compatible with standard cron formatting)
 
 Now fill your MessageListners receive(Message m) method with your task logic (you practically do not need the content of Message m at all, except for debugging/monitoring)
 
