@@ -14,16 +14,16 @@ For basic cron job functionality Liferay Scheduling is perfectly sufficient. On 
 
 Simply place and adjust the following into your portlets liferay-portlet.xml section. 
 
-`   	 	<scheduler-entry> ` 
-   	 	    `<scheduler-description>` 
+`   	 	<scheduler-entry> `  
+   	 	    `<scheduler-description>`  
       		`This scheduler is used to collect Statistical Data from Database` 
-  		 	`</scheduler-description> ` 
-  			`<scheduler-event-listener-class>de.uhh.l2g.plugins.util.StatisticsScheduler</scheduler-event-listener-class>  ` 
-         		`<trigger>  ` 
-         			`<cron>  ` 
-         			  `<cron-trigger-value>0 * * * * ?</cron-trigger-value>  ` 
-         			`</cron>  ` 
- 			`</trigger>   ` 
-   		`</scheduler-entry> ` 
+  		 	`</scheduler-description> `  
+  			`<scheduler-event-listener-class>de.uhh.l2g.plugins.util.StatisticsScheduler</scheduler-event-listener-class>  `  
+         		`<trigger>  `  
+         			`<cron>  `  
+         			  `<cron-trigger-value>0 * * * * ?</cron-trigger-value>  `  
+         			`</cron>  `  
+ 			`</trigger>   `  
+   		`</scheduler-entry> `   
 
 
