@@ -45,4 +45,4 @@ This is because Liferay Job Handling is closely tied to MessageBus (https://dev.
 
 So there are basically only two approaches to work with Liferay Scheduler configuration, either transfer all of your scheduling behavior to one unique "destination" working around the destination to customer routing issue or try to gain access to the originally bound Listener Instance of your portlet. Otherwise you would have to retreat to implementing most of the SchedulerEngines behaviour by yourself or build a Scheduler independent from portlet Configuration.
 
-The above marketplace scheduler mangemenent tool, will use the new destiantion workaround, hence detaching your scheduler form its orignial messaging path, hence you can't put it back to its original state.
+The above marketplace scheduler mangemenent tool, will use the new destiantion workaround, hence detaching your scheduler form its orignial messaging path. Thereafter you can't put it back to its original state, risking unexpected behaviour on unrgister and shutdown events. Like QuartzScheduler will search for its original Source and "uschedule" an nonexisting job.  
