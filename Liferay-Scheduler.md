@@ -16,20 +16,20 @@ You only need one JobExecuting class per basic liferay job, which extends Messag
 
 Simply adjust class and cron setting, and place the following into the appropriate position in your portlets liferay-portlet.xml section (Liferay IDE will show an error if you placed it wrong according to dtd). 
 
-`   	 	<scheduler-entry> `  
-   	 	    `<scheduler-description>`  
-      		`This scheduler sends repeated messages that are listend to by de.uhh.l2g.plugins.util.SchedulerListener` 
-  		 	`</scheduler-description> `  
-  			`<scheduler-event-listener-class>de.uhh.l2g.plugins.util.SchedulerListener</scheduler-event-listener-class>  `  
-         		`<trigger>  `  
-         			`<cron>  `  
-         			  `<cron-trigger-value>0 * * * * ?</cron-trigger-value>  `  
-         			`</cron>  `  
- 			`</trigger>   `  
-   		`</scheduler-entry> `   
+> `   	 	<scheduler-entry> `  
+>    	 	    `<scheduler-description>`  
+>       		`This scheduler sends repeated messages that are listend to by de.uhh.l2g.plugins.util.SchedulerListener` 
+>   		 	`</scheduler-description> `  
+>   			`<scheduler-event-listener-class>de.uhh.l2g.plugins.util.SchedulerListener</scheduler-event-listener-class>  `  
+>          		`<trigger>  `  
+>          			`<cron>  `  
+>          			  `<cron-trigger-value>0 * * * * ?</cron-trigger-value>  `  
+>          			`</cron>  `  
+>  			`</trigger>   `  
+>    		`</scheduler-entry> `   
 
-> <scheduler-event-listener-class> Fully Qualified Name of the Class that will execute the Jobs  
-> <cron-trigger-value> Cron Setting like in Crontable (mostly compatible with standard cron formatting)
+`<scheduler-event-listener-class>` Fully Qualified Name of the Class that will execute the Jobs  
+`<cron-trigger-value>` Cron Setting like in Crontable (mostly compatible with standard cron formatting)
 
 Now fill your MessageListners receive(Message m) method with your task logic (you practically do not need the content of Message m at all, except for debugging/monitoring)
 
