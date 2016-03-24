@@ -12,7 +12,9 @@ Liferay 6.2 is delivered with built in quartz scheduling engine, which can be co
 
 For basic cron job functionality Liferay Scheduling is perfectly sufficient. On clustered mashines, scheduling can simply switched off in portal properties so the execution is performed by a single master.
 
-Simply place and adjust the following into your portlets liferay-portlet.xml section. 
+You only need one JobExecuting class per basic liferay job, which extends MessageListener and implemnts its receive(Message m) method. In the following example it is called SchedulerListner.
+
+Simply adjust class and cron setting, and place the following into the appropriate position in your portlets liferay-portlet.xml section (Liferay IDE will show an error if you placed it wrong according to dtd). 
 
 `   	 	<scheduler-entry> `  
    	 	    `<scheduler-description>`  
@@ -26,4 +28,9 @@ Simply place and adjust the following into your portlets liferay-portlet.xml sec
  			`</trigger>   `  
    		`</scheduler-entry> `   
 
+<scheduler-event-listener-class> Fully Qualified Name of the Class that will execute the Jobs
+<cron-trigger-value> Cron Setting like in Crontable (mostly compatible with standard cron formatting)
 
+Now fill your MessageListners receive(Message m) method with your task logic (you practically do not need the content of Message m at all, except for debugging/monitoring)
+
+For personal use and testing you can grab and install (put the downloaded file in tomcat's deploy directory) Backend Thread Managaing/Monitoring Tool (https://www.liferay.com/de/marketplace/-/mp/application/35025281), which allows basic operations on Liferay Schedulers.
