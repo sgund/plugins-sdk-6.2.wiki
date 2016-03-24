@@ -16,9 +16,9 @@ Simply place and adjust the following into your portlets liferay-portlet.xml sec
 
 `   	 	<scheduler-entry> `  
    	 	    `<scheduler-description>`  
-      		`This scheduler is used to collect Statistical Data from Database` 
+      		`This scheduler sends repeated messages that are listend to by de.uhh.l2g.plugins.util.SchedulerListener` 
   		 	`</scheduler-description> `  
-  			`<scheduler-event-listener-class>de.uhh.l2g.plugins.util.StatisticsScheduler</scheduler-event-listener-class>  `  
+  			`<scheduler-event-listener-class>de.uhh.l2g.plugins.util.SchedulerListener</scheduler-event-listener-class>  `  
          		`<trigger>  `  
          			`<cron>  `  
          			  `<cron-trigger-value>0 * * * * ?</cron-trigger-value>  `  
