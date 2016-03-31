@@ -8,11 +8,6 @@ Java itself is still not bundled with a fixed time scheduling extensions, which 
 
 Liferay 6.2 is delivered with built in quartz scheduling engine, which can be configured in liferay-portlet.xml and provides a clustering ready job scheduler, with base features and compatibility to liferay's portlet environment. However ist is not preconfigured to be managed dynamically, i.e. scheduling and unscheduling jobs is tied to portlet deploy and undeployment. 
 
-## Manipulating Liferay Scheduler
-
-#### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
-
-
 ## Basic Liferay Scheduling Job
 
 For basic cron job functionality Liferay Scheduling shows itself perfectly sufficient. On clustered machines, scheduling can simply be switched off in portal properties so the execution is performed by a single master. An "untouched" Liferay Scheduler shuts down automatically on server stop and redeployment and can simply be repaired by redeploy/ server restart.
@@ -43,6 +38,8 @@ Now you are done! Your job should be running happily ever after, as long as you 
 For personal use and testing you can grab and install (put the downloaded file in tomcat's deploy directory) Backend Thread Managaing/Monitoring Tool (https://www.liferay.com/de/marketplace/-/mp/application/35025281), which allows basic operations on Liferay Schedulers (Source is also available). Be aware taht the tool will break liferay's sheduling logic to some extent though.
 
 ## Manipulating Liferay configured Jobs
+
+#### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
 
 Although Liferay provides an interface for its Scheduling Engine called SchedulerEngineHelperUtil (https://docs.liferay.com/portal/6.2/javadocs-all/com/liferay/portal/kernel/scheduler/SchedulerEngineHelperUtil.html) it follows some sort of "all or nothing" approach. Using it the way proposed within Tutorials and Liferay Support forums will most certainly break your initial job configuration. 
 
