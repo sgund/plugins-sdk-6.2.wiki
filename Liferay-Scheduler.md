@@ -39,13 +39,15 @@ For personal use and testing you can grab and install (put the downloaded file i
 
 ## Manipulating Liferay configured Jobs
 
-#### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
-
 Although Liferay provides an interface for its Scheduling Engine called SchedulerEngineHelperUtil (https://docs.liferay.com/portal/6.2/javadocs-all/com/liferay/portal/kernel/scheduler/SchedulerEngineHelperUtil.html) it follows some sort of "all or nothing" approach. Using it the way proposed within Tutorials and Liferay Support forums will most certainly break your initial job configuration. 
 
- This is because Liferay Job Handling is closely tied to MessageBus (https://dev.liferay.com/develop/tutorials/-/knowledge_base/6-2/liferays-message-bus-system) which generally is not meant to support message distribution to single "consumers" (a concrete ListnerClass or Instance thereof) all registered to the same Listner "destination". Your "basic" liferay job is uniquely identified by the class instance used on portlet deployment. 
+#### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
 
-Observation: Simple use of SchedulerEngineHelperUtil.unschedule() and schedule(), will unregister your MessageListener but not register it correctly to a new instance of your MessageListener. Manually registering however will register your class to all Schedulers on same destination. Rescheduling to a new unique destination, will route your messages correctly but a copy of the original scheduler thread will keep on firing and fail to be destroyed eventually, stacking up duplicate threads with each deploy.
+## Explantion attempt...
+
+Liferay Job Handling is closely tied to MessageBus (https://dev.liferay.com/develop/tutorials/-/knowledge_base/6-2/liferays-message-bus-system) which generally is not meant to support message distribution to single "consumers" (a concrete ListnerClass or Instance thereof) all registered to the same Listner "destination". Your "basic" liferay job is uniquely identified by the class instance used on portlet deployment. 
+
+Observation: Simple use of SchedulerEngineHelperUtil.unschedule(SchedulerResponse,...) and schedule(SchedulerResponse,...) , will unregister your MessageListener but not register it correctly to a new instance of your MessageListener. Manually registering however will register your class to all Schedulers on same destination. Rescheduling to a new unique destination, will route your messages correctly but a copy of the original scheduler thread will keep on firing and fail to be destroyed eventually, stacking up duplicate threads with each deploy.
 
 So there are basically only two approaches to work with Liferay Scheduler configuration, either transfer all of your scheduling behavior to one unique "destination" working around the destination to customer routing issue while destroying liferay configured threads, or try match the originally bound Listener Instance of your portlet. Otherwise you would have to retreat to implementing most of the SchedulerEngines behaviour by yourself, independent from portlet configuration.
 
@@ -55,4 +57,4 @@ When Liferay scheduler configuration is used, Scheduler Messages are automatical
 
 Another unituitive charcteristc of liferay scheduler response messages is, that even though Message comes with getters and setters for Destination, JobName and so on, real information is put into values() Array of a Message. When building a message from liferay response these values have to be copied twice, so they are also available as (Key,Value) pair without reading value Array.
 
-However no matter how the message and listener are prepared, schedule does not seem to reinvoke the Listener in the correct way
+However no matter how the message and listener are prepared, schedule does not seem to reinvoke the Listener in the correct way. None of the suggestions on Stackoverflow/Liferay Support Forums (like switching destination,  putting ID/ReceiverKey into message, adjusting Trigger fire Time, seems to pass the correct information). I suspect this is a bug within Liferay, as the SchedulerEntry does not pass additional information to schedule().
