@@ -8,6 +8,9 @@ Java itself is still not bundled with a fixed time scheduling extensions, which 
 
 Liferay 6.2 is delivered with built in quartz scheduling engine, which can be configured in liferay-portlet.xml and provides a clustering ready job scheduler, with base features and compatibility to liferay's portlet environment. However ist is not preconfigured to be managed dynamically, i.e. scheduling and unscheduling jobs is tied to portlet deploy and undeployment. 
 
+### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
+
+
 ## Basic Liferay Scheduling Job
 
 For basic cron job functionality Liferay Scheduling shows itself perfectly sufficient. On clustered machines, scheduling can simply be switched off in portal properties so the execution is performed by a single master. An "untouched" Liferay Scheduler shuts down automatically on server stop and redeployment and can simply be repaired by redeploy/ server restart.
@@ -54,5 +57,3 @@ When Liferay scheduler configuration is used, Scheduler Messages are automatical
 Another unituitive charcteristc of liferay scheduler response messages is, that even though Message comes with getters and setters for Destination, JobName and so on, real information is put into values() Array of a Message. When building a message from liferay response these values have to be copied twice, so they are also available as (Key,Value) pair without reading value Array.
 
 However no matter how the message and listener are prepared, schedule does not seem to reinvoke the Listener in the correct way
-
-### Solution - Do not use (un)schedule with SchedulerResponse from SchedulerEngineHelperUtil.getScheduledJobs, but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
