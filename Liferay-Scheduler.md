@@ -8,7 +8,7 @@ Java itself is still not bundled with a fixed time scheduling extensions, which 
 
 Liferay 6.2 is delivered with built in quartz scheduling engine, which can be configured in liferay-portlet.xml and provides a clustering ready job scheduler, with base features and compatibility to liferay's portlet environment. However ist is not preconfigured to be managed dynamically, i.e. scheduling and unscheduling jobs is tied to portlet deploy and undeployment. 
 
-### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
+#### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
 
 
 ## Basic Liferay Scheduling Job
