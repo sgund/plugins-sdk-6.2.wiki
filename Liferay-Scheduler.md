@@ -52,3 +52,7 @@ The above marketplace scheduler mangemenent tool, will use the new destiantion w
 When Liferay scheduler configuration is used, Scheduler Messages are automatically preprocessed and blocked to only match individual receivers, depending on SchedulerEngine.RECEIVER_KEY. This preprocessing is happening behind the scenes, like within SchedulerEventMessageListenerWrapper where Messages on DestinationNames.Scheduler_Dispatch (Liferay/Scheduler_Dispatch) destination are handled separately. This filtering happens silently and does not output exception when RECEIVER_KEY is left out.
 
 Another unituitive charcteristc of liferay scheduler response messages is, that even though Message comes with getters and setters for Destination, JobName and so on, real information is put into values() Array of a Message. When building a message from liferay response these values have to be copied twice, so they are also available as (Key,Value) pair without reading value Array.
+
+However no matter how the message and listener are prepared, schedule does not seem to reinvoke the Listener in the correct way
+
+# Solution - Do not use (un)schedule with SchedulerResponse from SchedulerEngineHelperUtil.getScheduledJobs, but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
