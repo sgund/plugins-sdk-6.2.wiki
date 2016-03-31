@@ -55,4 +55,4 @@ Another unituitive charcteristc of liferay scheduler response messages is, that 
 
 However no matter how the message and listener are prepared, schedule does not seem to reinvoke the Listener in the correct way
 
-# Solution - Do not use (un)schedule with SchedulerResponse from SchedulerEngineHelperUtil.getScheduledJobs, but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
+### Solution - Do not use (un)schedule with SchedulerResponse from SchedulerEngineHelperUtil.getScheduledJobs, but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
