@@ -21,3 +21,7 @@ Every now and then Eclipse fails with validating. Try enhancing memory by config
 https://wiki.eclipse.org/Eclipse.ini
 
 On mac your path to java should be something like "/Library/Java/JavaVirtualMachines/jdk1.7.0_75.jdk/Contents/Home/bin"
+
+## Eclipse Failure
+
+In case Eclipse crashes with an error like the one above, it asks you to close the workspace and restart. Do not accept this. Doing so will in many cases kill your liferay deploy/destroy listening threads, so that liferay is not able to correctly revert hook deployment. This might break, some lifereay built in plugins like marketplace or dockbar. In that case you'll have to restore the versions manually from a safety copy or fresh copy.
