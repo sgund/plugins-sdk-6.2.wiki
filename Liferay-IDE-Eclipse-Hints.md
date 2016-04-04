@@ -25,3 +25,7 @@ On mac your path to java should be something like "/Library/Java/JavaVirtualMach
 ## Eclipse Failure
 
 In case Eclipse crashes with an error like the one above, it asks you to close the workspace and restart. Do not accept this. Doing so will in many cases kill your liferay deploy/destroy listening threads, so that liferay is not able to correctly revert hook deployment. This might break, some lifereay built in plugins like marketplace or dockbar. In that case you'll have to restore the versions manually from a safety copy or fresh copy.
+
+## Kill/F9 
+
+Avoid any action of Eclispe or your operating System that corresponds to unix kill all signal, when liferay is running. Allways shut down tomcat, and wait till it's finished, before killing java, shut down eclipse or restart/reset you pc. 
