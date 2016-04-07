@@ -43,7 +43,7 @@ Although Liferay provides an interface for its Scheduling Engine called Schedule
 
 #### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
 
-## Explantion attempt...
+## Explanation attempt...
 
 Liferay Job Handling is closely tied to MessageBus (https://dev.liferay.com/develop/tutorials/-/knowledge_base/6-2/liferays-message-bus-system) which generally is not meant to support message distribution to single "consumers" (a concrete ListnerClass or Instance thereof) all registered to the same Listner "destination". Your "basic" liferay job is uniquely identified by the class instance used on portlet deployment. 
 
@@ -55,6 +55,19 @@ The above marketplace scheduler mangemenent tool, will use the new destiantion w
 
 When Liferay scheduler configuration is used, Scheduler Messages are automatically preprocessed and blocked to only match individual receivers, depending on SchedulerEngine.RECEIVER_KEY. This preprocessing is happening behind the scenes, like within SchedulerEventMessageListenerWrapper where Messages on DestinationNames.Scheduler_Dispatch (Liferay/Scheduler_Dispatch) destination are handled separately. This filtering happens silently and does not output exception when RECEIVER_KEY is left out. 
 
-Liferay explains the malfunction of Listener registration by missmatch of instances invoked by ClassLoader, whereas it is practically unfeasable to grab the original loading instance. Another unituitive charcteristc of liferay scheduler response messages is, that even though Message comes with getters and setters for Destination, JobName and so on, real information is put into values() Array of a Message. When building a message from liferay response these values have to be copied twice, so they are also available as (Key,Value) pair without reading value Array.
+Liferay explains the malfunction of Listener registration by missmatch of instances invoked by ClassLoader, whereas it is practically unfeasable to grab the original loading instance. Another unituitive characteristc of liferay scheduler response messages is, that even though Message comes with getters and setters for Destination, JobName and so on, real information is put into values() Array of a Message. When building a message from liferay response these values have to be copied twice, so they are also available as (Key,Value) pair without reading value Array.
 
 However no matter how the message and listener are prepared, schedule does not seem to reinvoke the Listener in the correct way. None of the suggestions on Stackoverflow/Liferay Support Forums (like switching destination,  putting ID/ReceiverKey into message, adjusting Trigger fire Time, seems to pass the correct information). I suspect this is a bug in Liferay, as all of this works fine when using schedule(SchedulerEntry,...) although the SchedulerEntry does not pass additional information to the method.
+
+## Solution...
+
+Actually semi-permanent Storage of Schedulers in Liferay is the key Issue here.
+
+Whilst most of the tutorials describe working with Liferay's Quarz Scheduler on the fly, there is also Liferay's Cluster Storage Mechanism that need sto be adressed when manipulating Jobs.
+
+	On deploy Liferay adds Schedulers to SchedulerEntry List, without check for duplicates
+	 On unregister the Schedulers in the List are unscheduled (which also triggers removal from List)
+	 But unscheduling fails if a scheduler is allready unscheduled, and hence also removal from List is skipped
+	 Result: The Scheduler is scheduled multiple Times
+	 
+	 TODO: Remove duplicates from List befor the can be scheduled, or correctly remove allready unscheduled Entries
