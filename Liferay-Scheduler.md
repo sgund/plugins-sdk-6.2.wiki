@@ -110,5 +110,7 @@ Quartz:
 		Triggers are the 'mechanism' by which Jobs are scheduled. Many Triggers can point to the same Job, but a single Trigger can only point to one Job.
 
 JobDetail is concrete Quartz Job instance with trigger.
-On unschedule messageListener is unrgistered and trigger is set to next fire tim  = null and state = unscheduled.
+On unschedule messageListener is unrgistered and trigger is set to next fire time  = null and state = unscheduled. Finally uschedule removes the Trigger from the job.
+
+"If the related job does not have any other triggers, and the job is not durable, then the job will also be deleted."
 
