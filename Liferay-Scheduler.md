@@ -63,11 +63,10 @@ However no matter how the message and listener are prepared, schedule does not s
 
 Actually semi-permanent Storage of Schedulers in Liferay is the key Issue here.
 
-Whilst most of the tutorials describe working with Liferay's Quarz Scheduler on the fly, there is also Liferay's Cluster Storage Mechanism that need sto be adressed when manipulating Jobs.
+Whilst most of the tutorials describe working with Liferay's SchedulerEngine (essentially Quarz Scheduler), there is also Liferay's cluster storage mechanism that needs to be adressed when manipulating Jobs, that are invoked viea portlet config. Ineed while SchedulerEngine identifies job (SchedulerResponse) uniquely by name, group and storage type, uniquenes is not assured in SchedulerEntry List.
 
-	On deploy Liferay adds Schedulers to SchedulerEntry List, without check for duplicates
-	 On unregister the Schedulers in the List are unscheduled (which also triggers removal from List)
-	 But unscheduling fails if a scheduler is allready unscheduled, and hence also removal from List is skipped
-	 Result: The Scheduler is scheduled multiple Times
+This means, on deploy Liferay adds Schedulers to SchedulerEntry List, without checking for duplicates.
+On unregister the Schedulers in the List are unscheduled (which also triggers removal from List), but only when they have not been unscheduled allready. Otherwise uscheduling fails, hence also removal from List is skipped, the Scheduler remains in Memory.
+Result: The Scheduler is scheduled multiple Times.
 	 
-	 TODO: Remove duplicates from List befor the can be scheduled, or correctly remove allready unscheduled Entries
+TODO: Remove duplicates from List befor the can be scheduled, or correctly remove allready unscheduled Entries
