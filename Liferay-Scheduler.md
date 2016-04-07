@@ -69,7 +69,7 @@ This means, on deploy Liferay adds Schedulers to SchedulerEntry List, without ch
 On unregister the Schedulers in the List are unscheduled (which also triggers removal from List), but only when they have not been unscheduled allready. Otherwise uscheduling fails, hence also removal from List is skipped, the Scheduler remains in Memory.
 Result: The Scheduler is scheduled multiple Times.
 	 
-TODO: Remove duplicates from List befor the can be scheduled, or correctly remove allready unscheduled Entries
+TODO: Remove duplicates from List beforey the can be scheduled, or correctly remove allready unscheduled Entries
 
 
 		if (PropsValues.SCHEDULER_ENABLED) {
