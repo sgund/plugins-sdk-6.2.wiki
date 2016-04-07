@@ -70,3 +70,16 @@ On unregister the Schedulers in the List are unscheduled (which also triggers re
 Result: The Scheduler is scheduled multiple Times.
 	 
 TODO: Remove duplicates from List befor the can be scheduled, or correctly remove allready unscheduled Entries
+
+
+		if (PropsValues.SCHEDULER_ENABLED) {
+			List<SchedulerEntry> schedulerEntries =
+				portlet.getSchedulerEntries();
+
+			if ((schedulerEntries != null) && !schedulerEntries.isEmpty()) {
+				for (SchedulerEntry schedulerEntry : schedulerEntries) {
+					SchedulerEngineHelperUtil.unschedule(
+						schedulerEntry, StorageType.MEMORY_CLUSTERED);
+				}
+			}
+		}
