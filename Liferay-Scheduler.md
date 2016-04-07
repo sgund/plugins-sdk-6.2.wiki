@@ -71,6 +71,7 @@ Result: The Scheduler is scheduled multiple Times.
 	 
 TODO: Remove duplicates from List beforey the can be scheduled, or correctly remove allready unscheduled Entries
 
+Liferay handling on unregister:
 
 		if (PropsValues.SCHEDULER_ENABLED) {
 			List<SchedulerEntry> schedulerEntries =
