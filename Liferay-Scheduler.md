@@ -103,3 +103,7 @@ There is obviously no check for duplicates! And unregister does not clear the Sc
 When so when unschedule() is called further action will be performed in QuartzSchedulerEngine.
 
 Unschedule() tries to receive a list of jobKeys or a given Job name when being called. Keys are a combination of jobName and jobGroup and are supposed to be unique by Quartz though uniqueness is not enforced.
+
+Quartz:
+              Jobs have a name and group associated with them, which should uniquely identify them within a single      Scheduler.
+              Triggers are the 'mechanism' by which Jobs are scheduled. Many Triggers can point to the same Job, but a single Trigger can only point to one Job.
