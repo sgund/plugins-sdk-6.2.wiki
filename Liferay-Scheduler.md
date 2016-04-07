@@ -71,7 +71,7 @@ Result: The Scheduler is scheduled multiple Times.
 	 
 TODO: Remove duplicates from List beforey the can be scheduled, or correctly remove allready unscheduled Entries
 
-Liferay handling on unregister:
+Liferay handling on unregister in HotDeploylistener.java:
 
 		if (PropsValues.SCHEDULER_ENABLED) {
 			List<SchedulerEntry> schedulerEntries =
@@ -83,4 +83,18 @@ Liferay handling on unregister:
 						schedulerEntry, StorageType.MEMORY_CLUSTERED);
 				}
 			}
+		}
+
+Liferay handling on init in PortletBagFactory.java:
+
+		for (SchedulerEntry schedulerEntry : schedulerEntries) {
+			initScheduler(schedulerEntry, portlet.getPortletId());
+		}
+
+Liferay reading in scheduler Data in PortletLocalServiceUtil.java:
+
+		for (Element schedulerEntryElement :
+				portletElement.elements("scheduler-entry")) {
+                ....
+                			portletModel.addSchedulerEntry(schedulerEntry);
 		}
