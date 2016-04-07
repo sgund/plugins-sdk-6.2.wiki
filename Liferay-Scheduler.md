@@ -99,3 +99,7 @@ Liferay reading in scheduler Data in PortletLocalServiceUtil.java:
                 			portletModel.addSchedulerEntry(schedulerEntry);
 		}
 There is obviously no check for duplicates! And unregister does not clear the SchedulerEntries List, nor does redeploy initilize the list anew.
+
+When so when unschedule() is called further action will be performed in QuartzSchedulerEngine.
+
+Unschedule() tries to receive a list of jobKeys or a given Job name when being called. Keys are a combination of jobName and jobGroup and are supposed to be unique by Quartz though uniqueness is not enforced.
