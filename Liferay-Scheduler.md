@@ -116,4 +116,42 @@ On unschedule messageListener is unrgistered and trigger is set to next fire tim
 
 Finally Quartz does add the (durable) Job back again without trigger, replacing the old one with a stale version, until ist scheduled with an trigger again.
 
+Now each Job within List scheduled on portlet deploy again.
 
+	protected void initScheduler(
+			SchedulerEntry schedulerEntry, String portletId)
+		throws Exception {
+
+		String propertyKey = schedulerEntry.getPropertyKey();
+
+		if (Validator.isNotNull(propertyKey)) {
+			String triggerValue = null;
+
+			if (_warFile) {
+				triggerValue = getPluginPropertyValue(propertyKey);
+			}
+			else {
+				triggerValue = PrefsPropsUtil.getString(propertyKey);
+			}
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(
+					"Scheduler property key " + propertyKey +
+						" has trigger value " + triggerValue);
+			}
+
+			if (Validator.isNull(triggerValue)) {
+				throw new SchedulerException(
+					"Property key " + propertyKey + " requires a value");
+			}
+
+			schedulerEntry.setTriggerValue(triggerValue);
+		}
+
+		if (_classLoader == ClassLoaderUtil.getPortalClassLoader()) {
+			portletId = null;
+		}
+
+		SchedulerEngineHelperUtil.schedule(
+			schedulerEntry, StorageType.MEMORY_CLUSTERED, portletId, 0);
+	}
