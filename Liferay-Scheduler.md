@@ -114,3 +114,6 @@ On unschedule messageListener is unrgistered and trigger is set to next fire tim
 
 "If the related job does not have any other triggers, and the job is not durable, then the job will also be deleted."
 
+Finally Quartz does add the (durable) Job back again without trigger, replacing the old one with a stale version, until ist scheduled with an trigger again.
+
+
