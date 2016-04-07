@@ -98,3 +98,4 @@ Liferay reading in scheduler Data in PortletLocalServiceUtil.java:
                 ....
                 			portletModel.addSchedulerEntry(schedulerEntry);
 		}
+There is obviously no check for duplicates! And unrgister does not clear the SchedulerEntries List
