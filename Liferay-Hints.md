@@ -2,7 +2,7 @@
 
 Liferay suggests using counterLocalService to autoincrement id of entities independent from DB settings. MySQL Workbench howerver sometimes locks editing unless PrimaryKey & Autoincrement are set within MySQL. This breaks the liferay Ids! Autoincremt can be deactivated as soon as Workbench unlocks files though.
 
-##Liferay Primary Key Optimization 
+## Liferay Primary Key Optimization 
 
 		long institutionId = counterLocalService.increment(Institution.class.getName());
 		Institution institution = institutionPersistence.create(institutionId);
@@ -108,3 +108,7 @@ Delete affected protlet from tomcat, build, deploy, restart.
 ## java.util.zip.ZipException: only DEFLATED entries can have EXT descriptor
 
 Happens to arbitrary [portlet].jar at times. Removing tomcat temp and webapps files, restoring from git and clean does not seem to fix the issue. => Fully copy liferay-portal-... from working backup while keeping a webapps/ROOT/WEB_INF/classes copy to restore afterwards
+
+## org.apache.catalina.LifecycleException: Failed to start component [StandardEngine[Catalina].StandardHost[localhost].StandardContext[/migration-portlet]]
+	
+? No satisfiying solution yet
