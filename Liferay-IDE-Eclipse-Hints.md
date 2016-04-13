@@ -13,6 +13,7 @@
    - deselect "use default location" but add your liferay-portal-6.2-ce-ga[yourversion] directory below, go to next page and finish
 5. Make sure you have a running database with an empty table reserved for liferay (on MariaDB you'll need MySQL JDBC adapter for compatibility)
 6. Start Server, you should be taken tp the setup wizard automatically (http://localhost:8080/)
+   - deselect "add sample" data and configure database
 
 ## Autorefresh Folders
 
