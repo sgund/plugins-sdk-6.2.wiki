@@ -20,8 +20,8 @@
 9. Install eGit at eclispe marketplace, add it to your eclipse view and select "clone existing" repository. Enter URI shown on git for your plugin project (https://github.com/lecture2go/plugins-sdk-6.2.git). Finally choose "import all existing projects after clone finishes" 
    - when you store your git repository somewhere else than within the plugin dir (it does not exist yet anyway, but windows will simple put it to your users folder), you'll have to add "app.server.
 liferay.sdk.home=[yourpathtogitfolder]/plugins-sdk-6.2" to your build.username.properties
-10. Use Add Projects.. Java project and uncheck "default location" to add further folders to project oververview
-11. Build your "build.username.properties" with correct paths (use escaped backslashes on windows)
+10. Use Add Projects.. Java project and uncheck "default location" to add further folders to project oververview (you'll need plugins folder to configure build)
+11. Adjust your own "build.username.properties" with correct paths (use escaped backslashes on windows)
 
 ## Autorefresh Folders
 
