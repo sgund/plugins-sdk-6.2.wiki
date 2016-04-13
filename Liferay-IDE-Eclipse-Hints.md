@@ -7,7 +7,7 @@
 2. Extract portal into a new eclipse workspace folder, together with the source and doc/zip
 3. Start Eclipse and klick "No Servers available. Click this link to create a new server... click next
    - Chose Liferay Inc and then Liferay v6.2 CE Server (Tomcat 7) at localhost, click next
-   - Chose [yourworkspace/liferay-portal-6.2-ce-gaX
+   - Chose [yourworkspace]/liferay-portal-6.2-ce-ga[yourversion]/tomcat-[yourversion], click next
 
 ## Autorefresh Folders
 
