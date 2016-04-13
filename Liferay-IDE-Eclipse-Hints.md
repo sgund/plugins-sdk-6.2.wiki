@@ -1,3 +1,8 @@
+##Installation
+
+1. Download Liferay IDE and Portal 6.2 bundled with Tomcat (The Mars version appears to work with 6.2 too, at the moment (13th of April 2016) the Max verion seems to be broken though)
+2. Adjust setup wizard properties
+
 ## Autorefresh Folders
 
 In Eclipse: Run -> External Tools -> External Tools Configurations...
