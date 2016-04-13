@@ -12,6 +12,7 @@
 4. Go to Packe Explorer and chose new project, then new java project
    - deselect "use default location" but add your liferay-portal-6.2-ce-ga[yourversion] directory below, go to next page and finish
 5. Make sure you have a running database with an empty table reserved for liferay (on MariaDB you'll need MySQL JDBC adapter for compatibility)
+   - install adapter by dropping it into tomacat's lib folder if needed
 6. Start Server, you should be taken tp the setup wizard automatically (http://localhost:8080/)
    - deselect "add sample" data and select and configure database in the bottom section
 7. Install, liferay will tell you where it stored its config, usually [yourpath]/liferay-portal-6.2-ce-ga6/portal-setup-wizard.properties
