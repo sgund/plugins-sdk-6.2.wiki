@@ -18,6 +18,9 @@
 7. Install, liferay will tell you where it stored its config, usually [yourpath]/liferay-portal-6.2-ce-ga6/portal-setup-wizard.properties
 8. Copy the specific lecture2go settings to your portal-setup-wizard
 9. Install eGit eclispe plugin and select "clone existing" repository. Enter URI shown on git for your plugin project (https://github.com/lecture2go/plugins-sdk-6.2.git)
+   - when you store your git repository somewhere else than within the plugin dir (it does not exit yet anyway), you'll have to add "app.server.
+liferay.sdk.home=[yourpathtogitfolder]/plugins-sdk-6.2" to your build.username.properties
+10.  
 
 ## Autorefresh Folders
 
