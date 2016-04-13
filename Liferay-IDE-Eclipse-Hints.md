@@ -16,6 +16,7 @@
    - deselect "add sample" data and select and configure database in the bottom section
 7. Install, liferay will tell you where it stored its config, usually [yourpath]/liferay-portal-6.2-ce-ga6/portal-setup-wizard.properties
 8. Copy the specific lecture2go settings to your portal-setup-wizard
+9. Install eGit and select "clone existing" repository enter URI shown on git for your plugin project (https://github.com/lecture2go/plugins-sdk-6.2.git)
 
 ## Autorefresh Folders
 
