@@ -1,7 +1,13 @@
 ##Installation
 
-1. Download Liferay IDE and Portal 6.2 bundled with Tomcat (The Mars version appears to work with 6.2 too, at the moment (13th of April 2016) the Max verion seems to be broken though)
-2. Adjust setup wizard properties
+1. Download Liferay IDE and Portal 6.2 bundled with Tomcat 
+- The Mars version appears to work with 6.2 too (tested on Win 10), at the moment (13th of April 2016) the Mac version seems to be broken though
+- Liferay Website has switched to v7. You can still get old portal versions on SourceForge (like here: https://sourceforge.net/projects/lportal/files/Liferay%20Portal/6.2.5%20GA6/)
+- It's usefull to retrive source and doc .zip too (you do not need plugins here)
+2. Extract portal into a new eclipse workspace folder, together with the source and doc/zip
+3. Start Eclipse and klick "No Servers available. Click this link to create a new server... click next
+   - Chose Liferay Inc and then Liferay v6.2 CE Server (Tomcat 7) at localhost, click next
+   - Chose [yourworkspace/liferay-portal-6.2-ce-gaX
 
 ## Autorefresh Folders
 
