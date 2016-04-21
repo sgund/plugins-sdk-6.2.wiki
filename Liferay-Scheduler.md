@@ -43,6 +43,15 @@ Although Liferay provides an interface for its Scheduling Engine called Schedule
 
 #### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
 
+Actually this should not be  an issue however:
+
+		message.put(
+			SchedulerEngine.MESSAGE_LISTENER_CLASS_NAME,
+			schedulerEntry.getEventListenerClass());
+		message.put(SchedulerEngine.PORTLET_ID, portletId);
+
+Theoretically adding these Keys to your message should provide all of the configuration info needed from SchedulerEntry... see com.liferay.portal.kernel.scheduler.SchedulerEngineHelper.schedule(SchedulerEntry, StorageType, String, int)
+
 ## Explanation attempt...
 
 Liferay Job Handling is closely tied to MessageBus (https://dev.liferay.com/develop/tutorials/-/knowledge_base/6-2/liferays-message-bus-system) which generally is not meant to support message distribution to single "consumers" (a concrete ListnerClass or Instance thereof) all registered to the same Listner "destination". Your "basic" liferay job is uniquely identified by the class instance used on portlet deployment. 
