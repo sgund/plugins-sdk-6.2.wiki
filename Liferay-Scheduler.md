@@ -43,7 +43,7 @@ Although Liferay provides an interface for its Scheduling Engine called Schedule
 
 #### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
 
-However actually this should not be  an issue:
+However this should actually not be  an issue:
 
 		message.put(
 			SchedulerEngine.MESSAGE_LISTENER_CLASS_NAME,
