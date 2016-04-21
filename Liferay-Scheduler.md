@@ -50,7 +50,7 @@ However this should actually not be  an issue:
 			schedulerEntry.getEventListenerClass());
 		message.put(SchedulerEngine.PORTLET_ID, portletId);
 
-Theoretically adding these Keys to your message should provide all of the configuration info needed from SchedulerEntry... see com.liferay.portal.kernel.scheduler.SchedulerEngineHelper.schedule(SchedulerEntry, StorageType, String, int)
+Theoretically adding these Keys to your message and constantly using DestinationNames.SCHEDULER_DISPATCH should provide all of the configuration needed from SchedulerEntry... see com.liferay.portal.kernel.scheduler.SchedulerEngineHelper.schedule(SchedulerEntry, StorageType, String, int)
 
 ## Explanation attempt...
 
