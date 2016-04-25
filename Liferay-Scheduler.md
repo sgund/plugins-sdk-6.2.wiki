@@ -37,6 +37,18 @@ Now you are done! Your job should be running happily ever after, as long as you 
 
 For personal use and testing you can grab and install (put the downloaded file in tomcat's deploy directory) Backend Thread Managaing/Monitoring Tool (https://www.liferay.com/de/marketplace/-/mp/application/35025281), which allows basic operations on Liferay Schedulers (Source is also available). Be aware taht the tool will break liferay's sheduling logic to some extent though.
 
+## Using th ThreadManager
+
+Thread Manager will automtaically try to fetch all Jobs registered in liferay-portlet.xml for Portlet Thread Management and List them.
+
+The Portlet uses ClassLoader to register the Scheduler, MessageBus and Message Consumer. By default Liferay adds Quartz Jobs with JobName and Group being equal to the Listenr's Class fully qualified Name. The ClassName is passed as prameter to the Scheduler Actions. 
+
+To Use the PortletScheduler your Listner should be ins the same package and extend Class PortletScheduler.
+
+Currently Thread Management supports Pause/Resume of Threads registered in liferay-portlet.xml and a remove All() function that shutsDown and deletes all Schedulers associated within the Package as PortletScheduler. Other SchedulerEngingeHelperUtil Methods do work with some restrictions. 
+
+In order to make Jobs dynamically configurable through interface, one would further need to add a Database Entity for storing the Trigger values and overwrite the config ones on portlet deploy (init()).  
+
 ## Manipulating Liferay configured Jobs
 
 Although Liferay provides an interface for its Scheduling Engine called SchedulerEngineHelperUtil (https://docs.liferay.com/portal/6.2/javadocs-all/com/liferay/portal/kernel/scheduler/SchedulerEngineHelperUtil.html) it follows some sort of "all or nothing" approach. Using it the way proposed within Tutorials and Liferay Support forums will most certainly break your initial job configuration. So be aware of the following:
