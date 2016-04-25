@@ -41,13 +41,13 @@ For personal use and testing you can grab and install (put the downloaded file i
 
 Thread Manager will automtaically try to fetch all Jobs registered in liferay-portlet.xml for Portlet Thread Management and List them.
 
-The Portlet uses ClassLoader to register the Scheduler, MessageBus and Message Consumer. By default Liferay adds Quartz Jobs with JobName and Group being equal to the Listenr's Class fully qualified Name. The ClassName is passed as prameter to the Scheduler Actions. 
+The Portlet uses ClassLoader to register the Scheduler, MessageBus and Message Consumer. By default Liferay adds Quartz Jobs with JobName and Group being equal to the Listenr's Class fully qualified Name ans StorageType.MEMORY_CLUSTERED. The ClassName is passed as prameter to the Thread Manager Actions. 
 
-To Use the PortletScheduler your Listner should be ins the same package and extend Class PortletScheduler.
+To Use the PortletScheduler your Listner must be ins the same package and extend Class PortletScheduler and implement MessagListener. Quartz assumes unique Identification by Job,Group,StorageType, which is after Liferay's defaults, the unique Name of MessageListnerClass.
 
 Currently Thread Management supports Pause/Resume of Threads registered in liferay-portlet.xml and a remove All() function that shutsDown and deletes all Schedulers associated within the Package as PortletScheduler. Other SchedulerEngingeHelperUtil Methods do work with some restrictions. 
 
-In order to make Jobs dynamically configurable through interface, one would further need to add a Database Entity for storing the Trigger values and overwrite the config ones on portlet deploy (init()).  
+In order to make Jobs dynamically configurable through interface, one would further need to add a Database Entity for storing the Trigger values (check if StoraType.PERSITANT does the job) and overwrite the config ones on portlet deploy (init()).  
 
 ## Manipulating Liferay configured Jobs
 
