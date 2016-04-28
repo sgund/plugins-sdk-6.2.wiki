@@ -54,7 +54,7 @@ In order to make Jobs dynamically configurable through interface, one would furt
 Although Liferay provides an interface for its Scheduling Engine called SchedulerEngineHelperUtil (https://docs.liferay.com/portal/6.2/javadocs-all/com/liferay/portal/kernel/scheduler/SchedulerEngineHelperUtil.html) it follows some sort of "all or nothing" approach. Using it the way proposed within Tutorials and Liferay Support forums will most certainly break your initial job configuration. So be aware of the following nasty glitches and "features":
 
 ### Bug: SchedulerEngineHelperUtil.scheduler(Trigger,.... does not properly register Listener to MessageBus
-#### Do not use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(), but fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
+It does not work to use SchedulerEngineHelperUtil.(un)schedule() with SchedulerResponse argument from SchedulerEngineHelperUtil.getScheduledJobs(). Fetch your SchedulerEntry from portlet.getSchedulerEntries()! 
 
 However this should actually not be  an issue:
 
@@ -66,7 +66,7 @@ However this should actually not be  an issue:
 Theoretically adding these Keys to your message and constantly using DestinationNames.SCHEDULER_DISPATCH should provide all of the configuration needed from SchedulerEntry... see com.liferay.portal.kernel.scheduler.SchedulerEngineHelper.schedule(SchedulerEntry, StorageType, String, int)
 
 Symptom:
-ListenerClass is not registered allthough the Quartz joab is running. However registering MessgeListener manually will register your Class to all Schedulers on DESTIATION. Assembling the same Trigger and Message Information into a SchedulerEntry works fine though.
+ListenerClass is not registered allthough the Quartz job is running. However registering MessgeListener manually will register your Class to all Schedulers on DESTIATION. Assembling the same Trigger and Message Information into a SchedulerEntry works fine though.
 
 ### Bug: on unregister() Portlet, Liferay does not correctly clean it's Scheduler Memory for unscheduled jobs 
 
@@ -76,7 +76,7 @@ Symptom: Unscheduled schedulers stack up in internal Memory, causing muliple thr
 
 ### Feature: Liferay supports multiple Schedulers for same MessageListener Class, that means distinct Cron Trigger for the same Job in Quartz
 
-Combined with the glitches above, this feature makes Liferay SchedulerEntries logically incompatible with Quartz Job Identification. Especially we can't keep our cronText in Memory.
+Combined with the glitches above, this feature makes Liferay SchedulerEntries logically incompatible with Quartz Job Identification. Combined with the "Bugs" above, this especially means we can't keep our cronText in Memory, because we have to remove duplicates as soon as possible.
 
 Symptom: Liferay won't check for duplicates on deploy().
 
