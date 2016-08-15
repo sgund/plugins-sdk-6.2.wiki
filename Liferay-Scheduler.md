@@ -12,7 +12,7 @@ Liferay 6.2 is delivered with built in quartz scheduling engine, which can be co
 
 For basic cron job functionality Liferay Scheduling shows itself perfectly sufficient. On clustered machines, scheduling can simply be switched off in portal properties so the execution is performed by a single master. An "untouched" Liferay Scheduler shuts down automatically on server stop and redeployment and can simply be repaired by redeploy/ server restart.
 
-You only need to create one class per basic liferay job, which extends MessageListener and implemnts its receive(Message m) method. In the following example it is called SchedulerListner and located within lecture2go util directory.
+You only need to create one class per basic liferay job, which extends MessageListener and implemnts its receive(Message m) method. In the following example it is called SchedulerListner and located within o util directory.
 
 Simply adjust class and cron setting, and place the following into the appropriate position in your portlets liferay-portlet.xml section (Liferay IDE will show an error if you placed it wrong according to dtd). 
 
