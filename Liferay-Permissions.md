@@ -12,9 +12,9 @@ i.e. Removing global permission, disallowing checkbox of non granted permission 
 
 Liferay supports 3 hierarchy layers: Company > Group > Individual Resource
 
-In case of L2G company is constant for all Resources and Users, i.e. User.getCompanyId() and Layout.getCompanyId() will yield the same result 
+In case of Portal company is constant for all Resources and Users, i.e. User.getCompanyId() and Layout.getCompanyId() will yield the same result 
 
-However Group is used as being constant by L2G, i.e. all pages are created un the same group, which is the Guest/Public one currently. This means personal sites are not used, groupId has to be drawn from Layout/PortletRequest/ServiceContext and never via User.getGroupId(). 
+However Group is used as being constant in this example i.e. all pages are created un the same group, which is the Guest/Public one currently. This means personal sites are not used, groupId has to be drawn from Layout/PortletRequest/ServiceContext and never via User.getGroupId(). 
 
 `		//Retrieve Company and the Site Group, not the personal Group to determine Role Permission, assumes Site(ScopeGroupId) is constant) `
 		`Group guestGroup = GroupLocalServiceUtil.getGroup(u.getCompanyId(), GroupConstants.GUEST);`
@@ -38,7 +38,7 @@ http://www.liferay.com/de/web/mohit.soni/blog/-/blogs/deep-dive-in-roles-and-per
 
 ### groupId: 
 
-Defines Site Scope... Actually a constant for l2g because we only have one scope and one company   
+Defines Site Scope... Actually a constant for  because we only have one scope and one company   
 long groupId = scopeGroupId;  
 long groupId = themeDisplay.getLayout().getGroupId();
 
