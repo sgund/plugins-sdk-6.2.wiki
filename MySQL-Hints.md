@@ -1,6 +1,6 @@
 ## Case Sensivity
 
-L2G requires lower_case_table_names = 0
+Set lower_case_table_names = 0
 
 http://dev.mysql.com/doc/refman/5.0/en/identifier-case-sensitivity.html
 
