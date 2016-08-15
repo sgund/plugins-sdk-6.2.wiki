@@ -78,9 +78,9 @@ This is marked as an issue with release table, containing a corrupted portal ent
 
 ## Portlet "y_WAR_X " has a null portlet bag
 
-Server start fails, allthough doing clean and deploy. This error can be solved by manually deleting lecture2go and migration portlet from the tomcat webapp directory in most cases.
+Server start fails, allthough doing clean and deploy. This error can be solved by manually deleting own plugins and migration portlet from the tomcat webapp directory in most cases.
 
-## Queueing lecture2go-portlet for deploy because it is missing marketplace-portlet
+## Queueing -portlet for deploy because it is missing marketplace-portlet
 
 Market-Place Portlet is delivered with Liferay by default, together with some other standard portlets, it should be located in your tomcat's webapps directory. Fix it by copying the "broken" portlet(s) from a working backup copy. 
 
