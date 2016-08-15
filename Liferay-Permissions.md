@@ -56,8 +56,8 @@ This only works if site/group can be conidered as constant.
 ### name, primKey: 
 
 **On Portlet Level:**
-For given <portlet-resource> with portlet-name like defined in portlet.xml, refers to configuration settings shown on top of portlet, e.g. "lg-admin-institution-management"
-BUT, 'name' is "lgadmininstitutionmanagement_WAR_lecture2goportlet"
+For given <portlet-resource> with portlet-name like defined in portlet.xml, refers to configuration settings shown on top of portlet, e.g. "management"
+BUT, 'name' is "management_WAR_portlet"
 
 This changes settings for individual portlet instance:  
 String name = portletDisplay.getRootPortletId();  
