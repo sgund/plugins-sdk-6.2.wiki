@@ -16,8 +16,8 @@
 6. Start Server, you should be taken tp the setup wizard automatically (http://localhost:8080/)
    - deselect "add sample" data and select and configure database in the bottom section
 7. Install, liferay will tell you where it stored its config, usually [yourpath]/liferay-portal-6.2-ce-ga6/portal-setup-wizard.properties
-8. Copy the specific lecture2go settings to your portal-setup-wizard
-9. Install eGit at eclispe marketplace, add it to your eclipse view and select "clone existing" repository. Enter URI shown on git for your plugin project (https://github.com/lecture2go/plugins-sdk-6.2.git). Finally choose "import all existing projects after clone finishes" 
+8. Copy the specific settings to your portal-setup-wizard
+9. Install eGit at eclispe marketplace, add it to your eclipse view and select "clone existing" repository. Enter URI shown on git for your plugin project (https://github.com/project /plugins-sdk-6.2.git). Finally choose "import all existing projects after clone finishes" 
    - when you store your git repository somewhere else than within the plugin dir (it does not exist yet anyway, but windows will simple put it to your users folder), you'll have to add "app.server.
 liferay.sdk.home=[yourpathtogitfolder]/plugins-sdk-6.2" to your build.username.properties
 10. Use Add Projects.. Java project and uncheck "default location" to add further folders to project oververview (you'll need plugins folder to configure build)
@@ -40,7 +40,7 @@ http://stackoverflow.com/questions/7073348/auto-refresh-eclipse-project-upon-fol
 
 When Merging Versions Liferay can't handle going down in build number, Git Merge can't know about this and will just merge what it thinks is more up to date (conflicts are good in this case so you can manually chose the larger one). If you fed liferay with low build number, you'll have to either rebuild as many times as its counter is behind your number or fix the numbers in all service.properties manually. 
 
-## An internal error occurred during: "Validating lecture2go-portlet". Requested array size exceeds VM limit.
+## An internal error occurred during: "Validating -portlet". Requested array size exceeds VM limit.
 
 Every now and then Eclipse fails with validating. Try enhancing memory by configuring eclipse.ini. 
 https://wiki.eclipse.org/Eclipse.ini
