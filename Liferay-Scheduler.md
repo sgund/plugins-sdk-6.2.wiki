@@ -18,7 +18,7 @@ Simply adjust class and cron setting, and place the following into the appropria
 
 > `   	 	<scheduler-entry> `  
 >    	 	    `<scheduler-description>`  
->       		`This scheduler sends repeated messages that are listend to by de.uhh.l2g.plugins.util.SchedulerListener` 
+>       		`This scheduler sends repeated messages that are listend to by pathto.plugins.util.SchedulerListener` 
 >   		 	`</scheduler-description> `  
 >   			`<scheduler-event-listener-class>de.uhh.l2g.plugins.util.SchedulerListener</scheduler-event-listener-class>  `  
 >          		`<trigger>  `  
